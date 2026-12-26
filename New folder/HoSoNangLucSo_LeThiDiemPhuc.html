@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ năng lực số – Lê Thị Diễm Phúc</title>
+    <!-- Font chữ tròn trịa, mập mạp, thuần Việt rất dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pastel-pink: #ffd6e0;
+            --pastel-peach: #ffefde;
+            --pastel-blue: #d6ecfa;
+            --pastel-mint: #d8f3dc;
+            --pastel-purple: #e2d4f0;
+            --accent-pink: #f284a4;
+            --accent-blue: #64a6bd;
+            --text-dark: #4a4453;
+            --card-bg: rgba(255, 255, 255, 0.88);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            /* === CHỖ ĐỂ BẠN THAY HÌNH NỀN === */
+            /* Thay chữ "hinh-nen.jpg" bằng tên file ảnh nền của bạn (để chung thư mục với file index.html) */
+            background-image: linear-gradient(rgba(255, 245, 248, 0.65), rgba(235, 247, 255, 0.65)), url('hinh-nen.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #fff0f5; /* Màu nền dự phòng khi bạn chưa chèn ảnh */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Thanh điều hướng (Menu) */
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 15px 30px;
+            box-shadow: 0 4px 15px rgba(242, 132, 164, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--pastel-pink);
+            color: #c94a71;
+            transform: translateY(-2px);
+        }
+
+        /* Khung nội dung chính */
+        .container {
+            max-width: 950px;
+            width: 92%;
+            margin: 30px auto;
+            flex: 1;
+        }
+
+        .page {
+            display: none;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(100, 166, 189, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TRANG CHỦ */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .avatar-box {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            border: 6px solid var(--pastel-pink);
+            box-shadow: 0 8px 20px rgba(242, 132, 164, 0.25);
+            overflow: hidden;
+            background: var(--pastel-peach);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-info {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-info h1 {
+            font-size: 2.1rem;
+            color: #d65a81;
+            margin-bottom: 6px;
+        }
+
+        .major-badge {
+            display: inline-block;
+            background: var(--pastel-blue);
+            color: #2c6e91;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .hero-intro {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent-pink);
+        }
+
+        .skills-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .skill-chip {
+            background: var(--pastel-mint);
+            padding: 12px 15px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 700;
+            color: #2d6a4f;
+            font-size: 0.95rem;
+        }
+
+        .skill-chip:nth-child(2) { background: var(--pastel-purple); color: #5e4380; }
+        .skill-chip:nth-child(3) { background: var(--pastel-peach); color: #9c6644; }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9ebb, #ffb7c5);
+            color: white;
+            font-weight: 700;
+            padding: 12px 26px;
+            border-radius: 25px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(242, 132, 164, 0.35);
+            transition: transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.04);
+        }
+
+        /* TIÊU ĐỀ CÁC MỤC */
+        h2.section-title {
+            font-size: 1.8rem;
+            color: #d65a81;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        /* TRANG GIỚI THIỆU */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--pastel-blue);
+        }
+
+        .info-card h3 {
+            color: #2c6e91;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            margin-bottom: 6px;
+        }
+
+        /* TRANG DỰ ÁN */
+        .project-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 2px solid var(--pastel-pink);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-img {
+            width: 240px;
+            height: 170px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--pastel-peach);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9c6644;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .project-content h3 {
+            color: #c94a71;
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            margin-bottom: 6px;
+            font-size: 0.98rem;
+        }
+
+        /* TRANG LIÊN HỆ */
+        .contact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 22px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--pastel-purple);
+            transition: transform 0.2s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .contact-card h3 {
+            color: #5e4380;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: #d65a81;
+            font-weight: 700;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 0.9rem;
+            color: #6b5f70;
+            background: rgba(255, 255, 255, 0.7);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh Menu -->
+    <nav>
+        <div class="logo">🌸 Hồ sơ năng lực số – Lê Thị Diễm Phúc</div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="showPage('home', this)">Trang chủ</button>
+            <button class="nav-btn" onclick="showPage('about', this)">Giới thiệu</button>
+            <button class="nav-btn" onclick="showPage('projects', this)">Dự án</button>
+            <button class="nav-btn" onclick="showPage('contact', this)">Liên hệ</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- 1. TRANG CHỦ -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="avatar-box">
+                    <!-- === CHỖ ĐỂ BẠN THAY ẢNH ĐẠI DIỆN === -->
+                    <!-- Thay chữ "avatar.jpg" bằng tên file ảnh đại diện của bạn -->
+                    <img src="avatar.jpg" alt="Ảnh đại diện Diễm Phúc" onerror="this.style.display='none'; this.parentElement.innerHTML='Chỗ chèn ảnh<br>(avatar.jpg)';">
+                </div>
+                <div class="hero-info">
+                    <h1>Lê Thị Diễm Phúc</h1>
+                    <div class="major-badge">🎓 Sư phạm Vật lí – Khoa Sư phạm – ĐH Quy Nhơn</div>
+                    <div class="hero-intro">
+                        Hello, mình đến từ Đăk Lăk, nơi cao nguyên đại ngàn. Đặt chân đến Đại học Quy Nhơn với niềm đam mê nhà giáo, yêu bờ biển xanh và dần yêu cả con người Bình Định...
+                    </div>
+                    
+                    <p><strong>3 năng lực chính:</strong></p>
+                    <div class="skills-mini">
+                        <div class="skill-chip">💡 Thiết kế bài giảng số</div>
+                        <div class="skill-chip">🤝 Hoạt động thiện nguyện</div>
+                        <div class="skill-chip">💻 Ứng dụng AI & Công cụ số</div>
+                    </div>
+
+                    <button class="btn-primary" onclick="goToProjects()">Xem dự án của mình ➜</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TRANG GIỚI THIỆU -->
+        <section id="about" class="page">
+            <h2 class="section-title">✨ Về bản thân mình</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📚 Quá trình học tập</h3>
+                    <p>Sinh viên ngành <strong>Sư phạm Vật lí</strong>, Khoa Sư phạm, Trường Đại học Quy Nhơn. Mình luôn nỗ lực trau dồi kiến thức chuyên môn Vật lí kết hợp với phương pháp giảng dạy hiện đại.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>💖 Lĩnh vực quan tâm</h3>
+                    <ul>
+                        <li>Ứng dụng công nghệ số và mô phỏng vào dạy học Vật lí.</li>
+                        <li>Tổ chức các hoạt động cộng đồng, thiện nguyện vì trẻ em và người có hoàn cảnh khó khăn.</li>
+                        <li>Phát triển kỹ năng mềm và làm việc nhóm.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Mục tiêu nghề nghiệp</h3>
+                    <p>Trở thành một giáo viên Vật lí tâm huyết, truyền cảm hứng học tập cho học sinh thông qua các bài học sinh động, gắn liền với thực tế và công nghệ mới.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🛠️ Công cụ số đã sử dụng</h3>
+                    <ul>
+                        <li>Thiết kế & soạn giảng: Canva, PowerPoint, Google Slides.</li>
+                        <li>Hỗ trợ học tập & nghiên cứu: ChatGPT, Gemini, NotebookLM, Google Scholar.</li>
+                        <li>Làm việc nhóm & lưu trữ: Google Drive, Google Docs, Zoom.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card" style="grid-column: 1 / -1;">
+                    <h3>🌟 Kỹ năng & Chứng chỉ</h3>
+                    <ul>
+                        <li>Kỹ năng thuyết trình, giao tiếp sư phạm và điều phối nhóm.</li>
+                        <li>Kỹ năng lập kế hoạch, truyền thông và gây quỹ cho các chương trình tình nguyện.</li>
+                        <li>Kỹ năng tìm kiếm, chọn lọc thông tin học thuật và sử dụng công nghệ số an toàn.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRANG DỰ ÁN -->
+        <section id="projects" class="page">
+            <h2 class="section-title">🌈 Các dự án đã tham gia</h2>
+
+            <!-- Dự án 1 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <!-- === CHỖ ĐỂ BẠN THAY ẢNH DỰ ÁN 1 === -->
+                    <img src="du-an-1.jpg" alt="Dự án Áo ấm mùa đông" onerror="this.style.display='none'; this.parentElement.innerHTML='Ảnh dự án 1<br>(du-an-1.jpg)';">
+                </div>
+                <div class="project-content">
+                    <h3>1. Chương trình "Áo ấm mùa đông"</h3>
+                    <p><strong>• Mục tiêu:</strong> Quyên góp quần áo ấm, nhu yếu phẩm và đồ dùng học tập để gửi tặng các em nhỏ và bà con có hoàn cảnh khó khăn trong dịp mùa đông lạnh giá.</p>
+                    <p><strong>• Vai trò cá nhân:</strong> Tình nguyện viên hỗ trợ truyền thông, phân loại, đóng gói quà và trực tiếp tham gia trao tặng.</p>
+                    <p><strong>• Công cụ sử dụng:</strong> Facebook (đăng bài kêu gọi), Canva (thiết kế poster), Google Sheets (tổng hợp danh sách ủng hộ).</p>
+                    <p><strong>• Kết quả & Bài học:</strong> Mang đến những món quà ấm áp đúng lúc cho các em nhỏ. Qua dự án, mình học được tinh thần sẻ chia, kỹ năng làm việc nhóm và cách tổ chức hoạt động cộng đồng bài bản hơn.</p>
+                </div>
+            </div>
+
+            <!-- Dự án 2 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <!-- === CHỖ ĐỂ BẠN THAY ẢNH DỰ ÁN 2 === -->
+                    <img src="du-an-2.jpg" alt="Dự án Em vui đón Tết" onerror="this.style.display='none'; this.parentElement.innerHTML='Ảnh dự án 2<br>(du-an-2.jpg)';">
+                </div>
+                <div class="project-content">
+                    <h3>2. Chương trình "Em vui đón Tết"</h3>
+                    <p><strong>• Mục tiêu:</strong> Tổ chức không khí vui xuân, trao quà Tết và các suất học bổng nhỏ nhằm động viên tinh thần cho các em học sinh có hoàn cảnh khó khăn trước thềm năm mới.</p>
+                    <p><strong>• Vai trò cá nhân:</strong> Thành viên ban hậu cần và tổ chức trò chơi giao lưu cho các em nhỏ.</p>
+                    <p><strong>• Công cụ sử dụng:</strong> Canva (làm phông nền/thiệp chúc), Zalo/Google Drive (trao đổi kịch bản, lưu trữ hình ảnh minh chứng).</p>
+                    <p><strong>• Kết quả & Bài học:</strong> Chương trình diễn ra ấm cúng, mang lại nhiều tiếng cười cho các em. Mình rèn luyện thêm được sự linh hoạt, khả năng kết nối với trẻ nhỏ và sự tự tin khi đứng trước đám đông.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TRANG LIÊN HỆ -->
+        <section id="contact" class="page">
+            <h2 class="section-title">💌 Liên hệ với mình nhé</h2>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Rất vui được kết nối, học hỏi và cùng nhau thực hiện những dự án ý nghĩa!
+            </p>
+            <div class="contact-list">
+                <div class="contact-card">
+                    <h3>📞 Số điện thoại</h3>
+                    <a href="tel:0342957289">0342 957 289</a>
+                </div>
+                <div class="contact-card">
+                    <h3>📧 Gmail</h3>
+                    <a href="mailto:diemphuc520@gmail.com">diemphuc520@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <h3>💙 Facebook</h3>
+                    <a href="https://web.facebook.com/diem.phuc.375981/" target="_blank">Lê Thị Diễm Phúc</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2026 – Hồ sơ năng lực số của Lê Thị Diễm Phúc 🌸 | Khoa Sư phạm – Trường Đại học Quy Nhơn
+    </footer>
+
+    <script>
+        function showPage(pageId, btnElement) {
+            // Ẩn tất cả các trang
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Bỏ trạng thái active ở tất cả nút menu
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Hiện trang được chọn và tô đậm nút menu
+            document.getElementById(pageId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        function goToProjects() {
+            const projectBtn = document.querySelectorAll('.nav-btn')[2];
+            showPage('projects', projectBtn);
+        }
+    </script>
+</body>
+</html>
